@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive AI Agents Sandbox. Learn how AI agents reason, use tools, search documents, and query databases through live visual code tracing and step-by-step console logs.">
+    <title>Agent Academy - Interactive AI Agents Sandbox</title>
+    <link rel="stylesheet" href="/style.css">
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Premium background glowing gradients -->
+    <div class="bg-glow-orb orb-1"></div>
+    <div class="bg-glow-orb orb-2"></div>
+    <div class="bg-glow-orb orb-3"></div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-icon">⚡</span>
+                <div class="title-meta">
+                    <h1 id="app-title">Agent Academy</h1>
+                    <p class="subtitle">Interactive AI Agents Sandbox & Playground</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="provider-badge" id="active-provider-badge">Mode: Simulator</div>
+                <button class="icon-btn" id="settings-toggle-btn" title="Open Provider Settings" aria-label="Settings">
+                    <span class="btn-icon">⚙️</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="main-content">
+            <!-- PANEL 1: SIDEBAR (AGENT SELECTOR) -->
+            <section class="panel agent-sidebar" aria-label="Agent Selector">
+                <h2 class="section-title">Select Agent Architecture</h2>
+                <div class="agent-list" id="agent-selector-list">
+                    <!-- Agent Card 1: ReAct -->
+                    <button class="agent-card active" data-agent="react" id="btn-agent-react">
+                        <div class="agent-card-icon">🧠</div>
+                        <div class="agent-card-info">
+                            <h3>ReAct Agent</h3>
+                            <p>Reasoning, action loops, and regex tool parsing</p>
+                        </div>
+                    </button>
+                    <!-- Agent Card 2: Multi-Agent -->
+                    <button class="agent-card" data-agent="multi" id="btn-agent-multi">
+                        <div class="agent-card-icon">👥</div>
+                        <div class="agent-card-info">
+                            <h3>Multi-Agent Debate</h3>
+                            <p>Collaborative Writer and Editor revision cycle</p>
+                        </div>
+                    </button>
+                    <!-- Agent Card 3: Structured Output -->
+                    <button class="agent-card" data-agent="structured" id="btn-agent-structured">
+                        <div class="agent-card-icon">📋</div>
+                        <div class="agent-card-info">
+                            <h3>Structured JSON</h3>
+                            <p>JSON schema compliance & self-correction</p>
+                        </div>
+                    </button>
+                    <!-- Agent Card 4: Plan and Execute -->
+                    <button class="agent-card" data-agent="planning" id="btn-agent-planning">
+                        <div class="agent-card-icon">🗺️</div>
+                        <div class="agent-card-info">
+                            <h3>Plan & Execute</h3>
+                            <p>Task decomposition and sequential execution</p>
+                        </div>
+                    </button>
+                    <!-- Agent Card 5: RAG Agent -->
+                    <button class="agent-card" data-agent="rag" id="btn-agent-rag">
+                        <div class="agent-card-icon">📚</div>
+                        <div class="agent-card-info">
+                            <h3>Document RAG</h3>
+                            <p>Cosine-similarity context search & citations</p>
+                        </div>
+                    </button>
+                    <!-- Agent Card 6: Database Agent -->
+                    <button class="agent-card" data-agent="db" id="btn-agent-db">
+                        <div class="agent-card-icon">🗄️</div>
+                        <div class="agent-card-info">
+                            <h3>Database Agent</h3>
+                            <p>Text-to-SQL querying & self-healing syntax</p>
+                        </div>
+                    </button>
+                    <!-- Agent Card 7: HITL Agent -->
+                    <button class="agent-card" data-agent="hitl" id="btn-agent-hitl">
+                        <div class="agent-card-icon">🙋‍♂️</div>
+                        <div class="agent-card-info">
+                            <h3>Human-in-the-Loop</h3>
+                            <p>Approval gates and interactive draft revision</p>
+                        </div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- PANEL 2: PLAY CONSOLE -->
+            <section class="panel play-console" aria-label="Agent Play Console">
+                <div class="panel-header">
+                    <h2 class="section-title" id="active-agent-title">ReAct Agent Console</h2>
+                    <span class="status-indicator idle" id="console-status">Status: Idle</span>
+                </div>
+
+                <div class="agent-description-box" id="agent-description">
+                    Load instructions on how the selected agent works.
+                </div>
+
+                <!-- Input section -->
+                <div class="console-input-area">
+                    <div class="preset-prompts-container">
+                        <span class="preset-label">Presets:</span>
+                        <div class="preset-tags" id="preset-tags-container">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div class="input-row">
+                        <input type="text" id="agent-input-prompt" placeholder="Ask the agent a question..." value="" autocomplete="off">
+                        <button class="glow-btn" id="run-agent-btn">
+                            <span class="btn-text">Run Agent</span>
+                            <span class="btn-glow"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Logs Output Terminal -->
+                <div class="console-terminal" id="terminal-output-log">
+                    <div class="terminal-welcome">
+                        <p class="ansi-cyan">> Welcome to Agent Academy Sandbox.</p>
+                        <p>> Select an agent on the left, load a preset prompt, and press "Run Agent".</p>
+                        <p>> The step-by-step reasoning blocks and execution flows will stream here live.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PANEL 3: CODE VIEW ACADEMY -->
+            <section class="panel code-academy" aria-label="Source Code Visualizer">
+                <div class="panel-header">
+                    <h2 class="section-title">Code Academy</h2>
+                    <div class="file-tabs">
+                        <button class="file-tab active" id="tab-agent-file" data-file="agent">react_agent.py</button>
+                        <button class="file-tab" id="tab-base-file" data-file="base">base_agent.py</button>
+                        <button class="file-tab" id="tab-llm-file" data-file="llm">llm_provider.py</button>
+                    </div>
+                </div>
+                <div class="code-viewer-container" id="code-scroll-container">
+                    <pre><code id="code-content-block" class="python">Loading code content...</code></pre>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- SETTINGS DRAWER (MODAL OVERLAY) -->
+    <div class="settings-overlay" id="settings-drawer">
+        <div class="settings-drawer-content">
+            <div class="drawer-header">
+                <h2>Configure LLM Provider</h2>
+                <button class="icon-btn close-btn" id="settings-close-btn" aria-label="Close Settings">✕</button>
+            </div>
+            
+            <form class="settings-form" id="settings-form" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <label for="settings-provider">LLM Provider</label>
+                    <select id="settings-provider">
+                        <option value="simulator">Mock Simulator (Offline fallback)</option>
+                        <option value="ollama">Ollama (Local runner)</option>
+                        <option value="lmstudio">LM Studio (Local server)</option>
+                        <option value="openai">OpenAI (Cloud API)</option>
+                        <option value="gemini">Google Gemini (Cloud API)</option>
+                    </select>
+                    <small>Choose "Simulator" for instant offline tests. Select Ollama or LM Studio to run offline models.</small>
+                </div>
+
+                <!-- OLLAMA SETTINGS -->
+                <div class="provider-fields" id="fields-ollama">
+                    <div class="form-group">
+                        <label for="settings-ollama-url">Ollama Base API URL</label>
+                        <input type="text" id="settings-ollama-url" value="http://localhost:11434/v1">
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-ollama-model">Ollama Model Name</label>
+                        <input type="text" id="settings-ollama-model" value="llama3" placeholder="e.g. llama3, mistral, phi3">
+                        <small>Make sure you have run <code>ollama run &lt;model&gt;</code> in your terminal first.</small>
+                    </div>
+                </div>
+
+                <!-- LM STUDIO SETTINGS -->
+                <div class="provider-fields" id="fields-lmstudio">
+                    <div class="form-group">
+                        <label for="settings-lmstudio-url">LM Studio Base API URL</label>
+                        <input type="text" id="settings-lmstudio-url" value="http://localhost:1234/v1">
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-lmstudio-model">LM Studio Model Name Identifier</label>
+                        <input type="text" id="settings-lmstudio-model" value="meta-llama-3-8b-instruct">
+                        <small>Enter the exact model ID currently loaded inside LM Studio's Local Server tab.</small>
+                    </div>
+                </div>
+
+                <!-- OPENAI SETTINGS -->
+                <div class="provider-fields" id="fields-openai">
+                    <div class="form-group">
+                        <label for="settings-openai-url">OpenAI Endpoint URL</label>
+                        <input type="text" id="settings-openai-url" value="https://api.openai.com/v1">
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-openai-key">OpenAI API Key</label>
+                        <input type="password" id="settings-openai-key" placeholder="sk-...">
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-openai-model">OpenAI Model</label>
+                        <input type="text" id="settings-openai-model" value="gpt-4o-mini">
+                    </div>
+                </div>
+
+                <!-- GEMINI SETTINGS -->
+                <div class="provider-fields" id="fields-gemini">
+                    <div class="form-group">
+                        <label for="settings-gemini-url">Gemini OpenAI-Compatible Endpoint</label>
+                        <input type="text" id="settings-gemini-url" value="https://generativelanguage.googleapis.com/v1beta/openai">
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-gemini-key">Gemini API Key</label>
+                        <input type="password" id="settings-gemini-key" placeholder="AIzaSy...">
+                        <small>Obtain key from Google AI Studio.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="settings-gemini-model">Gemini Model</label>
+                        <input type="text" id="settings-gemini-model" value="gemini-1.5-flash">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="settings-temperature">Temperature</label>
+                        <input type="number" id="settings-temperature" min="0" max="1" step="0.1" value="0.2">
+                    </div>
+                    <div class="form-group half">
+                        <label for="settings-max-tokens">Max Tokens</label>
+                        <input type="number" id="settings-max-tokens" min="50" max="4000" step="50" value="1000">
+                    </div>
+                </div>
+
+                <button class="save-settings-btn" id="settings-save-btn">Save Configurations</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
